@@ -1,9 +1,13 @@
 """Entry point CLI: merakit semua class."""
-from spamguard import (HistoryStore, MLDetector, RuleBasedDetector,
-                       ScamTypeClassifier, SpamAnalyzer, SpamGuardError)
-from spamguard.config import RULES, TYPES
+from pathlib import Path
 
-DATASET = "combined_sms_spam_ham.csv"
+from scamshield_project import (HistoryStore, MLDetector, RuleBasedDetector,
+                                ScamTypeClassifier, SpamAnalyzer, SpamGuardError)
+from scamshield_project.config import RULES, TYPES
+
+BASE_DIR = Path(__file__).resolve().parent
+DATASET = BASE_DIR / "combined_sms_spam_ham.csv"
+HISTORY = BASE_DIR / "riwayat.csv"
 
 
 def build_analyzer() -> SpamAnalyzer:
@@ -13,7 +17,7 @@ def build_analyzer() -> SpamAnalyzer:
     return SpamAnalyzer(
         detectors=[RuleBasedDetector(RULES), ml],
         classifier=ScamTypeClassifier(TYPES),
-        store=HistoryStore("riwayat.csv"),
+        store=HistoryStore(HISTORY),
     )
 
 
