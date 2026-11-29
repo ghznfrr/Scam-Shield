@@ -1,7 +1,5 @@
 # ScamShield
 
-adshfjoashjojfao 
-
 **ScamShield** adalah aplikasi berbasis Python (antarmuka terminal/CLI) yang membantu masyarakat umum menilai apakah sebuah pesan WhatsApp atau SMS merupakan penipuan.
 
 Pengguna menempelkan teks pesan, lalu aplikasi memberikan **skor risiko 0-100**, **status** (Aman / Waspada / Bahaya), **jenis penipuan**, dan **alasan penilaiannya**. Setiap hasil juga disimpan ke file riwayat.
