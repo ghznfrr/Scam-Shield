@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScamShield</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<aside><h2>Coba Contoh</h2><div id="contoh"></div></aside>
+<main>
+ <header><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13Z" fill="#22b8c8" stroke="#bff3f7" stroke-width="3"/><path d="m21 31 8 8 15-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h1>ScamShield</h1><p>Tempel pesan atau masukkan nomor yang mencurigakan. Cek dulu sebelum kamu klik, balas, atau transfer.</p></div></header>
+ <nav><button data-tab="pesan" class="aktif">💬 Pesan</button><button data-tab="nomor">📞 Nomor</button><button data-tab="riwayat">⏱ Riwayat</button></nav>
+ <section id="pesan">
+  <label for="teks">Tempel pesan WhatsApp atau SMS di sini</label>
+  <textarea id="teks" rows="10" placeholder="Tempelkan pesan WhatsApp, SMS, email, atau URL di sini..."></textarea>
+  <p class="kecil"><span id="jumlah">0</span> karakter. Teks pesan tidak disimpan di server.</p>
+  <div class="aksi"><button class="utama" id="periksa">Periksa pesan</button><button id="hapus">Hapus</button></div>
+  <div id="hasil" aria-live="polite"><div class="info">Belum ada hasil. Tempel pesan lalu tekan <b>Periksa pesan</b>, atau klik salah satu contoh di sidebar.</div></div>
+ </section>
+ <section id="nomor" hidden>
+  <input id="no" placeholder="081234567890"><button class="utama" id="cek">Cek nomor</button>
+  <input id="tag" placeholder="Tag baru, misalnya: Penipu"><button id="simpan">Simpan tag</button>
+  <div id="hasilNomor" aria-live="polite"></div>
+ </section>
+ <section id="riwayat" hidden><div id="daftar"></div></section>
+</main>
+<div class="panel" aria-live="polite">
+ <h2>Analisis Kemungkinan Penipuan</h2>
+ <svg viewBox="0 0 200 108" class="meter" aria-hidden="true">
+  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="15" x2="185"><stop offset="0" stop-color="#f03434"/><stop offset="1" stop-color="#fdb915"/></linearGradient></defs>
+  <path d="M15 100a85 85 0 0 1 170 0" fill="none" stroke="#343c4d" stroke-width="15"/>
+  <path id="isi" d="M15 100a85 85 0 0 1 170 0" fill="none" stroke="url(#g)" stroke-width="15" pathLength="100" stroke-dasharray="0 100"/>
+  <text id="persen" x="100" y="83" text-anchor="middle">--</text>
+ </svg>
+ <div id="tingkat">Belum diperiksa</div>
+ <div id="jenis"></div>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
