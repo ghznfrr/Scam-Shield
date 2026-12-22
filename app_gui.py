@@ -48,7 +48,7 @@ class Aplikasi(tk.Tk):
         self.tip = 0
         self.c = tk.Canvas(self, width=self.p(1100), height=self.p(700), bg=LATAR, highlightthickness=0)
         self.c.pack(fill="both", expand=True)
-        self.cache, self.antrean, self.web = {}, queue.Queue(), None
+        self.cache, self.antrean, self.layanan = {}, queue.Queue(), None
         self.halaman, self.n, self.skor, self.hasil, self.sibuk = "pesan", 0, 0.0, None, False
         self.pesan = self.area(14)
         self.rincian, self.info, self.log = self.area(12), self.area(13), self.area(13)
@@ -328,7 +328,7 @@ class Aplikasi(tk.Tk):
         if self.skor != target:
             self.after(16, self.animasi, target)
 
-    # ---------- logika (memakai API yang sama dengan versi web) ----------
+    # ---------- logika (memakai class Layanan) ----------
     def jalankan(self, kerja, selesai):
         def proses():
             try:
@@ -353,29 +353,21 @@ class Aplikasi(tk.Tk):
         self.teks(1070 + self.dx, 682 + self.dy, isi[:120], 12, False, ARANG, "kabar", "ne")
 
     def muat(self):
-        import app
-        return app
+        from layanan import Layanan
+        return Layanan()
 
-    def sudah_muat(self, web):
-        self.web = web
+    def sudah_muat(self, layanan):
+        self.layanan = layanan
         self.kabar("Model AI siap.")
 
-    def api(self, alamat, data, selesai, pesan):
-        if not self.web:
+    def proses(self, nama, args, selesai, pesan):
+        if not self.layanan:
             return self.kabar("Model AI masih dimuat, tunggu sebentar.")
         if self.sibuk:
             return
         self.sibuk = True
         self.kabar(pesan)
-
-        def kerja():
-            r = self.web.app.test_client().post(alamat, json=data)
-            hasil = r.get_json()
-            if r.status_code >= 400:
-                raise ValueError(hasil["error"])
-            return hasil
-
-        self.jalankan(kerja, selesai)
+        self.jalankan(lambda: getattr(self.layanan, nama)(*args), selesai)
 
     def contoh(self, isi):
         self.pesan.delete("1.0", "end")
@@ -400,7 +392,7 @@ class Aplikasi(tk.Tk):
             self.catat(f"Pesan  {h['status']} {h['skor']}%  {' '.join(isi.split())[:60]}")
             self.kabar("Selesai.")
 
-        self.api("/api/cek-pesan", {"teks": isi}, selesai, "Memeriksa pesan...")
+        self.proses("cek_pesan", (isi,), selesai, "Memeriksa pesan...")
 
     def hapus(self):
         self.pesan.delete("1.0", "end")
@@ -416,7 +408,7 @@ class Aplikasi(tk.Tk):
             self.catat(f"Nomor  {h['status']}  {h['nomor']}")
             self.kabar("Selesai.")
 
-        self.api("/api/cek-nomor", {"nomor": self.no_cek.get()}, selesai, "Mengecek nomor...")
+        self.proses("cek_nomor", (self.no_cek.get(),), selesai, "Mengecek nomor...")
 
     def isi_tag(self, nama):
         self.tag.delete(0, "end")
@@ -431,7 +423,7 @@ class Aplikasi(tk.Tk):
             self.no_cek.insert(0, nomor)
             self.cek_nomor()
 
-        self.api("/api/tag", {"nomor": nomor, "tag": self.tag.get()}, selesai, "Menyimpan tag...")
+        self.proses("tambah_tag", (nomor, self.tag.get()), selesai, "Menyimpan tag...")
 
     def baca(self):
         try:
