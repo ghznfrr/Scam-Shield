@@ -58,7 +58,7 @@ Status ditentukan dari skor dan jenis temuan. Hasilnya perkiraan, bukan jaminan.
 
 ```
 app_gui.py              tampilan desktop (Tkinter + Pillow)
-app.py                  REST API (Flask) dan VirusTotal
+layanan.py                  REST API (Flask) dan VirusTotal
 Scam-Shield/scamshield/ mesin deteksi
 Scam-Shield/data/       daftar domain dan tag nomor
 ```
